@@ -1,0 +1,3 @@
+##Short examples of rentrez in action
+
+[Find genes known to interact with a given gene](https://github.com/ropensci/rentrez/wiki/Find-genes-known-to-interact-with-a-given-gene)
