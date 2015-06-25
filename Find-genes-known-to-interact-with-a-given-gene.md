@@ -1,4 +1,4 @@
-Some records in [gene](http://www.ncbi.nlm.nih.gov/gene) database contain a list of other genes with which the described gene is known to interact. For a given gene, how can we find this set of interactants?
+Some records in [gene](http://www.ncbi.nlm.nih.gov/gene) database contain a list of other genes known to interact with the described gene. For a given gene, how can we find this set of interactants?
 
 ##Get the gene id
 
