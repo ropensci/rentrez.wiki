@@ -33,7 +33,7 @@ interactions_from_gene <- function(gene_id){
 interactions_from_gene(gene_search$ids)
 
 ```
-"APP"   "DISC1" "NDE1" 
 
 ```
-
+"APP"   "DISC1" "NDE1" 
+```
