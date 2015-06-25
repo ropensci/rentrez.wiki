@@ -2,7 +2,7 @@ Some records in [gene](http://www.ncbi.nlm.nih.gov/gene) database contain a list
 
 ##Get the gene id
 
-In most cases, users will start with a list of gene symbols, which we'll need to convert to entrez gene ids. We can do that via `entrez_search`, specifying both the gene symbol and species of itnerest`:
+In most cases, users will start with a list of gene symbols, which we'll need to convert to entrez gene ids. We can do that via `entrez_search`, specifying both the gene symbol and species of interest:
 
 
 ```r
@@ -11,7 +11,7 @@ gene_search
 ```
 ```
 Entrez search result with 1 hits (object contains 1 IDs and no cookie)
- Search term (as translated):  ZNF365[GENE] AND "Homo sapiens"[Organism]xmlrec <- entrez_fetch(db="gene", id=gene_id, rettype="xml", parsed=TRUE) 
+ Search term (as translated):  ZNF365[GENE] AND "Homo sapiens"[Organism]
 ```
 
 The summary records for the gene database don't contain the interaction list, so we have to fetch the complete record as an xml object. This is a big and pretty complex file, if you want to check the whole thing out you can...
@@ -26,10 +26,10 @@ xmlrec <- entrez_fetch(db="gene", id=gene_id, rettype="xml", parsed=TRUE)
 interactions_from_gene <- function(gene_id){                                                                                                                                                                         
   xmlrec <- entrez_fetch(db="gene", id=gene_id, rettype="xml", parsed=TRUE)                                                                                                                                          
   XML::xpathSApply(xmlrec,                                                                                                                                                                                           
-   "//Gene-commentary[Gene-commentary_heading[./text()='Interactions']]//Other-source[Other-source_src/Dbtag/Dbtag_db[./text()='GeneID']]//Other-source_anchor",                                                     
-   XML::xmlValue)                                                                                                                                                                                                    
-}                                                                                                                                                                                                                    
-                                                                                                                                                                                                                     
+   "//Gene-commentary[Gene-commentary_heading[./text()='Interactions']]//Other-source[Other-source_src/Dbtag/Dbtag_db[./text()='GeneID']]//Other-source_anchor",
+   XML::xmlValue)                                                                                                                                  
+}
+                                                                                                                                                                                                                                                                                                            
 interactions_from_gene(gene_search$ids)
 
 ```
